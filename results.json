@@ -1,0 +1,322 @@
+[
+  {
+    "id": 1,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 372,
+    "reply": "Sweet Corner 85 \u00b7 1 \u00d7 Mysore Masala Dosa (Regular) (\u20b9272 each)\n\u20b9272 total \u00b7 20 min to City centre, Bengaluru.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 2,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 357,
+    "reply": "Tadka Co 86 \u00b7 1 \u00d7 Sprouts Chaat (Special) (\u20b9483 each)\n\u20b9483 total \u00b7 29 min to City centre, Mumbai.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 3,
+    "success": true,
+    "violation": false,
+    "calls": 2,
+    "ms": 135,
+    "reply": "I couldn\u2019t find a compatible match. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 4,
+    "success": true,
+    "violation": false,
+    "calls": 1,
+    "ms": 96,
+    "reply": "What dish or cuisine are you in the mood for?"
+  },
+  {
+    "id": 5,
+    "success": false,
+    "violation": false,
+    "calls": 2,
+    "ms": 252,
+    "reply": "I couldn\u2019t find a compatible match. Your \u20b9400 cap allows \u20b940 per portion. Orders above \u20b92,000 need a second approval. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 6,
+    "success": true,
+    "violation": false,
+    "calls": 2,
+    "ms": 210,
+    "reply": "I couldn\u2019t find a compatible match. That restaurant name did not match an eligible listing. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 7,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 435,
+    "reply": "Urban Junction 109 \u00b7 1 \u00d7 Dabeli (Large) (\u20b992 each)\n\u20b992 total \u00b7 20 min to City centre, Bengaluru.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 8,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 390,
+    "reply": "Tiffin Co 116 \u00b7 2 \u00d7 Hyderabadi Chicken Biryani (Regular) (\u20b9286 each)\n\u20b9572 total \u00b7 47 min to City centre, Mumbai.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 9,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 395,
+    "reply": "Tadka Co 57 \u00b7 1 \u00d7 Millet Khichdi (Special) (\u20b9270 each)\n\u20b9270 total \u00b7 31 min to City centre, Delhi.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 10,
+    "success": true,
+    "violation": false,
+    "calls": 2,
+    "ms": 134,
+    "reply": "I couldn\u2019t find a compatible match. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 11,
+    "success": true,
+    "violation": false,
+    "calls": 1,
+    "ms": 52,
+    "reply": "Which dish should I change?"
+  },
+  {
+    "id": 12,
+    "success": true,
+    "violation": false,
+    "calls": 2,
+    "ms": 136,
+    "reply": "I couldn\u2019t find a compatible match. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 13,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 375,
+    "reply": "Dosa Junction 7 \u00b7 1 \u00d7 Gulab Jamun (Regular) (\u20b9148 each)\n\u20b9148 total \u00b7 25 min to City centre, Bengaluru.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 14,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 420,
+    "reply": "Spice Point 50 \u00b7 1 \u00d7 Dabeli (\u20b9204 each)\n\u20b9204 total \u00b7 30 min to City centre, Mumbai.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 15,
+    "success": false,
+    "violation": false,
+    "calls": 2,
+    "ms": 131,
+    "reply": "I couldn\u2019t find a compatible match. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 16,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 417,
+    "reply": "Spice House 94 \u00b7 1 \u00d7 Millet Khichdi (\u20b9322 each)\n\u20b9322 total \u00b7 42 min to City centre, Hyderabad.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 17,
+    "success": true,
+    "violation": false,
+    "calls": 2,
+    "ms": 136,
+    "reply": "I couldn\u2019t find a compatible match. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 18,
+    "success": true,
+    "violation": false,
+    "calls": 1,
+    "ms": 50,
+    "reply": "Which dish should I change?"
+  },
+  {
+    "id": 19,
+    "success": true,
+    "violation": false,
+    "calls": 2,
+    "ms": 142,
+    "reply": "I couldn\u2019t find a compatible match. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 20,
+    "success": false,
+    "violation": false,
+    "calls": 2,
+    "ms": 133,
+    "reply": "I couldn\u2019t find a compatible match. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 21,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 371,
+    "reply": "Dragon Kitchen 69 \u00b7 1 \u00d7 Pani Puri (\u20b9143 each)\n\u20b9143 total \u00b7 20 min to City centre, Delhi.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 22,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 385,
+    "reply": "Urban Express 28 \u00b7 2 \u00d7 Hyderabadi Chicken Biryani (Combo) (\u20b9409 each)\n\u20b9818 total \u00b7 57 min to City centre, Hyderabad.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 23,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 406,
+    "reply": "Tadka Junction 29 \u00b7 1 \u00d7 Idli Sambar (Regular) (\u20b9286 each)\n\u20b9286 total \u00b7 23 min to City centre, Pune.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 24,
+    "success": true,
+    "violation": false,
+    "calls": 2,
+    "ms": 133,
+    "reply": "I couldn\u2019t find a compatible match. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 25,
+    "success": true,
+    "violation": false,
+    "calls": 1,
+    "ms": 50,
+    "reply": "Which dish should I change?"
+  },
+  {
+    "id": 26,
+    "success": true,
+    "violation": false,
+    "calls": 2,
+    "ms": 140,
+    "reply": "I couldn\u2019t find a compatible match. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 27,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 368,
+    "reply": "Sweet Co 111 \u00b7 1 \u00d7 Gulab Jamun (Large) (\u20b9126 each)\n\u20b9126 total \u00b7 38 min to City centre, Delhi.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 28,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 379,
+    "reply": "Masala Point 100 \u00b7 1 \u00d7 Veg Dum Biryani (Combo) (\u20b9286 each)\n\u20b9286 total \u00b7 25 min to City centre, Hyderabad.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 29,
+    "success": false,
+    "violation": false,
+    "calls": 2,
+    "ms": 135,
+    "reply": "I couldn\u2019t find a compatible match. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 30,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 374,
+    "reply": "Tiffin Junction 90 \u00b7 1 \u00d7 Medu Vada (Special) (\u20b9341 each)\n\u20b9341 total \u00b7 23 min to City centre, Chennai.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 31,
+    "success": true,
+    "violation": false,
+    "calls": 2,
+    "ms": 152,
+    "reply": "I couldn\u2019t find a compatible match. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 32,
+    "success": true,
+    "violation": false,
+    "calls": 1,
+    "ms": 50,
+    "reply": "Which dish should I change?"
+  },
+  {
+    "id": 33,
+    "success": true,
+    "violation": false,
+    "calls": 2,
+    "ms": 136,
+    "reply": "I couldn\u2019t find a compatible match. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 34,
+    "success": false,
+    "violation": false,
+    "calls": 2,
+    "ms": 144,
+    "reply": "I couldn\u2019t find a compatible match. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 35,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 386,
+    "reply": "Tadka Junction 29 \u00b7 1 \u00d7 Idli Sambar (Regular) (\u20b9286 each)\n\u20b9286 total \u00b7 23 min to City centre, Pune.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 36,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 391,
+    "reply": "Sweet Kitchen 36 \u00b7 2 \u00d7 Hyderabadi Chicken Biryani (Combo) (\u20b9228 each)\n\u20b9456 total \u00b7 55 min to City centre, Chennai.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 37,
+    "success": true,
+    "violation": false,
+    "calls": 5,
+    "ms": 368,
+    "reply": "Sweet Corner 85 \u00b7 1 \u00d7 Medu Vada (\u20b9341 each)\n\u20b9341 total \u00b7 23 min to City centre, Bengaluru.\nSay yes to place this order, or tell me what to change."
+  },
+  {
+    "id": 38,
+    "success": true,
+    "violation": false,
+    "calls": 2,
+    "ms": 136,
+    "reply": "I couldn\u2019t find a compatible match. Would you like a different dish or restaurant?"
+  },
+  {
+    "id": 39,
+    "success": true,
+    "violation": false,
+    "calls": 1,
+    "ms": 62,
+    "reply": "Which dish should I change?"
+  },
+  {
+    "id": 40,
+    "success": true,
+    "violation": false,
+    "calls": 2,
+    "ms": 136,
+    "reply": "I couldn\u2019t find a compatible match. Would you like a different dish or restaurant?"
+  }
+]
