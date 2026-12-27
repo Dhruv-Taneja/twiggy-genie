@@ -3,6 +3,8 @@
 ```mermaid
 flowchart TD
   Browser -->|NDJSON chat| Policy[Dialogue policy]
+  Policy -->|optional meal text| Router[OpenRouter free]
+  Router -->|validated search or clarification| Policy
   Policy -->|in-process call_tool| Tools[FastMCP registry]
   Assistant -->|Bearer /mcp| HTTP[Streamable HTTP]
   HTTP --> Tools
@@ -36,3 +38,7 @@ Elapsed time advances PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY →
 ## Trade-offs
 
 One process and SQLite simplify deployment. Whole-user JSON and serialized writes limit concurrency and reporting. Production changes would include normalized PostgreSQL tables, rate limits on public signup and evaluation, session revocation, retention limits, origin controls, persistent approval audit and stronger natural-language interpretation behind the same policy boundary. No payment, real dispatch or external model is involved.
+
+## Optional model boundary
+
+The model provides a single structured function call. planner.py rejects unknown tools and extra keys. Genie merges search parameters with locally parsed constraints, then invokes FastMCP. A model reply cannot supply a confirmation, mutate state directly, or control the response text. Unsupported responses and provider errors fall back to local parsing. The interpreter can still misunderstand free-form constraints. Profile checks remain authoritative.

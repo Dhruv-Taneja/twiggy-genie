@@ -296,6 +296,7 @@ async def commerce(name: str, args: dict):
 
 
 class Message(BaseModel):
+    use_ai: bool = False
     text: str = Field(min_length=1, max_length=600)
 
 
@@ -304,7 +305,7 @@ async def chat(request: Request, msg: Message):
     from genie import respond
 
     async def stream():
-        async for event in respond(request.state.uid, msg.text, invoke):
+        async for event in respond(request.state.uid, msg.text, invoke, msg.use_ai):
             yield json.dumps(event) + "\n"
 
     return StreamingResponse(

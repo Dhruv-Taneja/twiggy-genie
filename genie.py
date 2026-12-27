@@ -1,6 +1,7 @@
 """Constrained dialogue policy. Only an exact affirmative can enter checkout."""
 
 import re, asyncio
+import planner
 from commerce import state, restaurants, dishes
 
 
@@ -83,7 +84,7 @@ def parse(t):
     )
 
 
-async def respond(uid, text, invoke):
+async def respond(uid, text, invoke, use_ai=False):
     t = text.strip().lower().strip("!. ")
     with state(uid) as u:
         waiting = u.pop("waiting", None)
@@ -121,6 +122,14 @@ async def respond(uid, text, invoke):
             with state(uid) as u:
                 u["preview"] = None
             yield "No order placed. Your cart is still here."
+            return
+        if "cancel" in t and t not in (
+            "cancel",
+            "cancel order",
+            "cancel my order",
+            "please cancel my order",
+        ):
+            yield "To cancel the latest order, type cancel order. To discard your cart, type clear cart."
             return
         if "track" in t or "status" in t or "cancel" in t:
             if not last:
@@ -219,8 +228,23 @@ async def respond(uid, text, invoke):
             if source:
                 args["query"] = source[1]
                 keys = set()
+            if use_ai:
+                decision, label = await planner.choose(t)
+                yield {
+                    "planner": label
+                    if decision is not None
+                    else "Local fallback · " + label
+                }
+                if isinstance(decision, planner.Clarify):
+                    yield planner.questions[decision.field]
+                    return
+                if isinstance(decision, planner.Search):
+                    args = planner.narrow(args, decision)
             if not (
                 keys
+                or args.get("query")
+                or args.get("max_eta")
+                or args.get("min_rating")
                 or source
                 or args["cuisine"]
                 or args["diet"]
@@ -318,7 +342,9 @@ async def respond(uid, text, invoke):
 
     result = {}
     async for step in plan():
-        if isinstance(step, str):
+        if isinstance(step, dict):
+            yield step
+        elif isinstance(step, str):
             for word in re.findall(r"\S+\s*", step):
                 yield {"delta": word}
                 await asyncio.sleep(0.008)

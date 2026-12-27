@@ -313,6 +313,8 @@
           before you decide.
         </div>
       </div>
+      <label><input type="checkbox" id="useAI"> Use OpenRouter for meal searches</label>
+      <small>When enabled, meal requests go to an external AI provider. Keep private details out of chat. Checkout stays local.</small>
       <form id="composer">
         <input
           id="message"
@@ -535,8 +537,8 @@
       try {
         let msg,
           placed = false;
-        await read(await api("chat", { text }), (e) => {
-          if (e.tool) {
+        await read(await api("chat", { text, use_ai: $("useAI").checked }), (e) => {
+          if (e.planner) { add(e.planner,"trace"); } else if (e.tool) {
             add(
               (e.ok ? "✓ " : "• ") +
                 e.tool +
