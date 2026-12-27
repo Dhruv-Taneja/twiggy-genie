@@ -300,13 +300,61 @@ class Message(BaseModel):
     text: str = Field(min_length=1, max_length=600)
 
 
+@app.get("/api/conversation")
+def conversation(request: Request):
+    with state(request.state.uid) as u:
+        preview = u.get("preview")
+        pending = bool(
+            preview
+            and preview["until"] > time.time()
+            and preview["id"] == u.get("waiting")
+            and preview["cart"] == u["cart"]
+            and preview["id"] == u.get("shown")
+        )
+        return dict(
+            turns=u.get("turns", []),
+            pending=pending,
+            second=bool(pending and preview["second"]),
+            has_orders=bool(u["orders"]),
+        )
+
+
+@app.delete("/api/conversation")
+def forget_chat(request: Request):
+    with state(request.state.uid) as u:
+        u.update(turns=[], shown=None, preview=None, waiting=None)
+        return {"ok": True}
+
+
 @app.post("/api/chat")
 async def chat(request: Request, msg: Message):
     from genie import respond
 
     async def stream():
+        shown = None
+        reply = []
+        trace = []
         async for event in respond(request.state.uid, msg.text, invoke, msg.use_ai):
+            if "delta" in event:
+                reply.append(event["delta"])
+            elif "planner" in event:
+                trace.append(event["planner"])
+            elif "tool" in event:
+                if (event["tool"] == "preview_order" and event["ok"]) or (
+                    event["tool"] == "place_order" and not event["ok"]
+                ):
+                    with state(request.state.uid) as current:
+                        shown = (current.get("preview") or {}).get("id")
+                trace.append(
+                    ("✓ " if event["ok"] else "• ")
+                    + event["tool"]
+                    + (f" · {event['count']} matches" if event.get("count") else "")
+                )
             yield json.dumps(event) + "\n"
+        with state(request.state.uid) as u:
+            turn = {"text": msg.text, "reply": "".join(reply), "trace": trace}
+            u["turns"] = (u.get("turns", []) + [turn])[-20:]
+            u["shown"] = shown if shown == u.get("waiting") else None
 
     return StreamingResponse(
         stream(), media_type="application/x-ndjson", headers={"X-Accel-Buffering": "no"}

@@ -766,6 +766,23 @@
           padding: 12px;
         }
       }
+      @media (max-width: 480px) {
+        body.started .title .mark {
+          display: none;
+        }
+        body.started .title {
+          font-size: 13px;
+        }
+        body.started .row {
+          gap: 4px;
+        }
+        #speakBtn {
+          padding: 4px;
+        }
+        #cartJump {
+          padding: 6px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -956,6 +973,12 @@
                 onclick="document.querySelector('aside').scrollIntoView()"
               >
                 Cart · ₹0</button
+              ><button
+                id="forget"
+                hidden
+                style="font-size: 12px; padding: 6px 9px"
+              >
+                Clear chat</button
               ><button
                 id="speakBtn"
                 aria-label="Read replies aloud"
@@ -1245,6 +1268,32 @@
         $("total").textContent =
           "₹" + c.total + (c.total ? " · " + c.eta_minutes + " min" : "");
       }
+      let ready = false;
+      function showConversation() {
+        document.body.classList.add("started");
+        $("suggestions").hidden = true;
+        $("forget").hidden = false;
+      }
+      function displayRequest(text) {
+        const edit = text.match(/^set (D[0-9]+) ([0-9]+)$/);
+        return edit ? "Change quantity to " + edit[2] : text;
+      }
+      $("forget").onclick = async () => {
+        if (
+          busy ||
+          !ready ||
+          !confirm(
+            "Delete recent messages and discard pending approval? Your cart and orders will stay.",
+          )
+        )
+          return;
+        try {
+          await api("conversation", undefined, "DELETE");
+          location.reload();
+        } catch (e) {
+          error(e);
+        }
+      };
       async function init() {
         if (!token) {
           token = sessionStorage.token = (
@@ -1269,6 +1318,27 @@
         for (let k in p) $("prefs").elements[k].value = p[k] ?? "";
         if (sessionStorage.account) $("account").textContent = "Sign out";
         await refresh();
+        const saved = await api("conversation");
+        if (saved.turns.length) showConversation();
+        for (const turn of saved.turns) {
+          add(displayRequest(turn.text), "bubble me");
+          for (const step of turn.trace) add(step, "trace");
+          add(turn.reply);
+        }
+        if (saved.pending) {
+          $("decision").hidden = false;
+          $("approve").textContent = saved.second
+            ? "Confirm again"
+            : "Confirm order";
+        } else if (saved.turns.length && !$("review").disabled) {
+          add("Review your cart for a fresh confirmation.", "trace");
+        }
+        if (saved.has_orders) watch().catch(error);
+        $("useAI").checked = sessionStorage.aiOptIn === "true";
+        $("useAI").onchange();
+        ready = true;
+        $("send").disabled = false;
+        scrollLog();
       }
       async function read(response, fn) {
         let buffer = "";
@@ -1283,7 +1353,9 @@
         }
       }
       async function watch() {
+        const current = (stream = {});
         await read(await api("events"), (e) => {
+          if (current !== stream) return;
           let s =
             "Order " +
             e.order_id.slice(-6) +
@@ -1295,20 +1367,16 @@
         });
       }
       async function send(text) {
-        if (!token || busy || !text.trim()) return;
+        if (!ready || !token || busy || !text.trim()) return;
         busy = true;
-        document.body.classList.add("started");
+        showConversation();
         $("decision").hidden = true;
         $("suggestions").hidden = true;
         $("busy").hidden = false;
         if (innerWidth < 791) window.scrollTo(0, 0);
         $("send").disabled = true;
         $("error").textContent = "";
-        const quantityEdit = text.match(/^set (D[0-9]+) ([0-9]+)$/);
-        add(
-          quantityEdit ? "Change quantity to " + quantityEdit[2] : text,
-          "bubble me",
-        );
+        add(displayRequest(text), "bubble me");
         $("message").value = "";
         try {
           let msg,
@@ -1403,6 +1471,7 @@
               Object.fromEntries(new FormData(e.target)),
             )
           ).token;
+          sessionStorage.removeItem("aiOptIn");
           sessionStorage.account = 1;
           location.reload();
         } catch (e) {
@@ -1427,10 +1496,12 @@
       };
       $("edit").onclick = () => $("settings").showModal();
       $("useAI").onchange = () => {
+        sessionStorage.aiOptIn = String($("useAI").checked);
         $("mode").textContent = $("useAI").checked
           ? "Searches go to OpenRouter · Omit private details"
           : "Local mode · Switch on to share searches with OpenRouter";
       };
+      $("send").disabled = true;
       init().catch(error);
     </script>
   </body>
